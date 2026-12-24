@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board, The Forge</title>
+<meta name="description" content="For the people who run The Forge.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Board, The Forge"><meta property="og:description" content="For the people who run The Forge."><meta property="og:type" content="website"><meta property="og:image" content="https://theforgelb.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="img/06-icon-small.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch.png">
+<link rel="preload" href="fonts/BodoniModa-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a href="./" aria-label="The Forge, home"><img src="img/primary-emerald-transparent.svg" alt="The Forge" width="675" height="135"></a></header>
+
+<main id="main">
+<div class="page"><p id="wait" class="soft" role="status">One second…</p>
+<section id="login" class="gate" hidden><h1>Board</h1><p style="margin-top:16px">For the people who run The Forge.</p><form id="lform" novalidate><label class="f"><b>Email</b><input id="email" type="email" autocomplete="username"></label><label class="f"><b>Password</b><input id="pass" type="password" autocomplete="current-password"><span id="phint" hidden>At least 10 characters. Choose one you don’t use anywhere else.</span></label><div class="acts"><button class="btn" id="go">Sign in</button></div><p id="lmsg" class="msg" role="status"></p></form><button type="button" class="link" id="mode">First time here? Create your password</button><br><button type="button" class="link" id="forgot">I forgot my password</button></section>
+<section id="newpass" class="gate" hidden><h1>New password</h1><form id="nform" novalidate><label class="f"><b>Choose a new password</b><input id="np" type="password" autocomplete="new-password"></label><div class="acts"><button class="btn" id="nsave">Save</button></div><p id="nmsg" class="msg" role="status"></p></form></section>
+<div id="room" hidden><div class="bar"><h1>Board</h1><button type="button" class="link" id="bye">Sign out</button></div><div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-t="apps">Applications</button><button type="button" role="tab" data-t="teams">Teams</button><button type="button" role="tab" data-t="shops">Workshops</button><button type="button" role="tab" data-t="setup">Settings</button></div><p id="note" class="msg" role="status"></p><div id="body"></div></div></div>
+</main>
+<footer><p class="slog">Founders are forged.</p><p class="soft">The Forge, ULFG2, Roumieh, 2026</p><a href="https://www.instagram.com/theforge.lb">Instagram</a></footer>
+<noscript><p style="padding:20px;text-align:center">Applying and the team space need JavaScript. Please turn it on.</p></noscript>
+<script src="js/supabase-2.49.4.js"></script><script src="js/core.js"></script><script src="js/board.js"></script>
+</body>
+</html>

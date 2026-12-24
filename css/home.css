@@ -1,0 +1,24 @@
+.hi{padding:clamp(36px,5vw,72px) var(--gut) 0;text-align:center}
+.hi h1 span{display:block;text-wrap:balance}.hi p{font-size:clamp(18px,1.7vw,21px);max-width:34em;margin:24px auto 0;text-wrap:balance}
+.hi .btn{margin-top:28px}.anvil{display:block;width:min(100%,620px);height:auto;margin:clamp(20px,3vw,36px) auto 0}
+section.s{padding:clamp(72px,9vw,120px) var(--gut) 0}
+
+.note{font-size:clamp(21px,2.3vw,28px);line-height:1.5}.note p{max-width:31em;text-wrap:pretty}.note p+p{margin-top:.8em}
+.note .by{font-size:17px;line-height:1.5;margin-top:28px;color:var(--stone)}.note .by b{color:var(--ink)}
+
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:44px}
+.steps li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:center}.steps svg{width:76px;height:76px;display:block}
+.steps p{color:var(--stone);line-height:1.5}.sub{margin-top:16px;max-width:36em}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:22px}}
+
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.deal ul{margin-top:22px}
+.deal li{padding:9px 0 9px 32px;position:relative}.deal li svg{position:absolute;left:0;top:14px;width:20px;height:18px;fill:none;stroke:var(--goldD);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.deal{grid-template-columns:minmax(0,1fr)}}
+
+.when{margin-top:36px}.when div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding:11px 0}.when dt{color:var(--e);font-weight:600}
+.when .dd{align-items:center;font-size:clamp(20px,2.1vw,24px);margin-top:14px}.circ{position:relative;display:inline-block;padding:10px 20px;margin-left:-20px;white-space:nowrap}
+.ring{position:absolute;inset:-4px -2px;width:calc(100% + 4px);height:calc(100% + 8px);overflow:visible}.ring path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:34px}.go p{max-width:26em}
+@media(max-width:560px){.when div{grid-template-columns:minmax(0,1fr);gap:0}.circ{margin-left:-6px}}
+
+.qs{margin-top:28px}

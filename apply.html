@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apply to The Forge</title>
+<meta name="description" content="Apply to The Forge, the startup pre-accelerator at ULFG2. One form, about 15 minutes, no experience needed.">
+<link rel="canonical" href="https://theforgelb.com/apply">
+<meta property="og:title" content="Apply to The Forge"><meta property="og:description" content="Apply to The Forge, the startup pre-accelerator at ULFG2. One form, about 15 minutes, no experience needed."><meta property="og:type" content="website"><meta property="og:image" content="https://theforgelb.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="img/06-icon-small.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch.png">
+<link rel="preload" href="fonts/BodoniModa-SemiBold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a href="./" aria-label="The Forge, home"><img src="img/primary-emerald-transparent.svg" alt="The Forge" width="675" height="135"></a><a class="btn line"  href="team">Team space</a></header>
+
+<main id="main">
+<div class="page form">
+<p id="wait" class="soft" role="status">One second…</p>
+<section id="closed" hidden><h1>Not open yet</h1><p>Applications open in February. Follow <a href="https://www.instagram.com/theforge.lb">@theforge.lb</a> and you’ll know the day they do. Until then, talk to a few people who have the problem you want to solve. It’s the best preparation.</p></section>
+<section id="done" hidden><h1 id="doneh" tabindex="-1">We got it. Thank you.</h1><p>We read every application. If yours is shortlisted, we’ll message you on WhatsApp to meet for ten minutes in early March. Your idea stays yours.</p></section>
+<div id="open" hidden>
+<div id="intro"><h1>Tell us about your idea</h1><p>It takes about 15 minutes. Simple, honest answers are better than perfect ones. Write in English, French or Arabic.<span id="until"></span></p><p class="hint" id="previewnote" hidden>This is a preview. Applications are closed, so nothing will be sent.</p></div>
+<form id="form" novalidate>
+<h2>Your team</h2>
+<label class="f"><b>Team name</b><span>A temporary one is fine.</span><input name="team_name" id="team_name" required maxlength="80" autocomplete="off"></label>
+<label class="f"><b>Your WhatsApp number</b><input name="contact_phone" id="contact_phone" required type="tel" maxlength="40" autocomplete="tel" placeholder="+961"></label>
+<div id="people"></div><button type="button" class="link" id="add">Add a teammate</button>
+<p class="hint">Teams have up to four people, and at least half study at ULFG2. On your own? Apply anyway.</p>
+<h2>Your idea</h2>
+<label class="f"><b>Describe your idea in one sentence</b><input name="one_line" id="one_line" required maxlength="300" autocomplete="off"></label>
+<label class="f"><b>What problem are you solving, and who has it?</b><span>Up to 150 words.</span><textarea name="problem" id="problem" required maxlength="2000"></textarea></label>
+<label class="f"><b>How do you know this problem is real?</b><span>Tell us what you saw, lived or heard. Up to 150 words.</span><textarea name="evidence" id="evidence" required maxlength="2000"></textarea></label>
+<label class="f"><b>How would your idea solve it?</b><span>Up to 100 words.</span><textarea name="solution" id="solution" required maxlength="2000"></textarea></label>
+<label class="f"><b>How far are you today?</b><select name="stage" id="stage" required><option value="">Choose one</option><option>Only an idea</option><option>We talked to possible users</option><option>We have a sketch or prototype</option><option>We have our first users</option></select></label>
+<label class="f"><b>Link to a sketch, photo or video</b><span>If you have one.</span><input name="link" id="link" maxlength="500" type="url" placeholder="https://" autocomplete="off"></label>
+<h2>You and the program</h2>
+<label class="f"><b>Why is your team the right one for this idea?</b><span>Up to 100 words.</span><textarea name="why_team" id="why_team" required maxlength="2000"></textarea></label>
+<label class="f"><b>Tell us about a time feedback made you change your mind</b><span>Up to 100 words.</span><textarea name="feedback_story" id="feedback_story" required maxlength="2000"></textarea></label>
+<label class="f"><b>How many of the 8 workshops can your team attend?</b><select name="availability" id="availability" required><option value="">Choose one</option><option>All 8</option><option>6 or 7</option><option>5 or fewer</option></select></label>
+<label class="f"><b>Are you in another accelerator, or do you have outside investment?</b><span>Write “No”, or tell us which one.</span><input name="other_program" id="other_program" required maxlength="500" autocomplete="off"></label>
+<label class="f"><b>How did you hear about us?</b><select name="heard" id="heard" ><option value="">Choose one</option><option>Instagram</option><option>A friend</option><option>A professor</option><option>A poster</option><option>Somewhere else</option></select></label>
+<div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="pick top0" style="margin-top:34px"><input type="checkbox" id="agree" required><span>Everyone on the team agreed to apply, our answers are true, and The Forge team can use these details to review our application and contact us.</span></label>
+<div class="acts"><button class="btn" id="send">Send our application</button></div><p id="msg" class="msg" role="status"></p>
+<p class="hint">Only The Forge’s board reads your answers. To have them deleted, message @theforge.lb.</p>
+</form></div></div>
+</main>
+<footer><p class="slog">Founders are forged.</p><p class="soft">The Forge, ULFG2, Roumieh, 2026</p><a href="https://www.instagram.com/theforge.lb">Instagram</a></footer>
+<noscript><p style="padding:20px;text-align:center">Applying and the team space need JavaScript. Please turn it on.</p></noscript>
+<script src="js/core.js"></script><script src="js/apply.js"></script>
+</body>
+</html>

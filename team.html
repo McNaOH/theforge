@@ -23,6 +23,12 @@
 <form id="form" novalidate><label class="f"><b>Team code</b><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label class="f"><b>Your email</b><input id="email" type="email" autocomplete="email" maxlength="200"></label><div class="acts"><button class="btn" id="go">Open</button></div><p id="msg" class="msg" role="status"></p></form></section>
 <div id="space" hidden><div class="bar"><div><h1 id="name"></h1><p class="soft" id="hi" style="margin-top:8px"></p></div><button type="button" class="link" id="out">Sign out</button></div>
 <div class="next"><p><b id="nextw"></b><span id="nextd"></span></p><a class="btn" id="join" target="_blank" rel="noopener noreferrer" hidden>Join the workshop</a></div>
+<section class="box" id="week"><h2>This week</h2><p class="sub" id="wsub" style="margin:0"></p><form id="cform" novalidate>
+<label class="f"><b>How many people did you talk to?</b><input id="ctalk" type="number" inputmode="numeric" min="0" max="200" class="few"></label>
+<label class="f"><b>What did you learn?</b><textarea id="clearn" maxlength="1000"></textarea></label>
+<label class="f"><b>So what now?</b><select id="cdec"><option value="">Choose one</option><option>Keep going</option><option>Change something</option><option>Drop it and start again</option></select></label>
+<label class="f"><b>Stuck on something?</b><span>Skip it if you’re not.</span><input id="cstuck" maxlength="1000" autocomplete="off"></label>
+<div class="acts"><button class="btn" id="csend">Send</button></div><p id="cmsg" class="msg" role="status"></p></form><ul class="rows" id="past"></ul></section>
 <section class="box"><h2>Your team</h2><p class="sub" id="rule" style="margin:0 0 22px"></p><ul class="rows" id="mates"></ul></section>
 <section class="box"><h2>Your work</h2><p class="sub" style="margin:0 0 22px">One file per workshop, up to 15 MB. You can replace it any time.</p><ul class="rows" id="files"></ul></section></div></div>
 </main>

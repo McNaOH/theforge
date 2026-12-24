@@ -14,7 +14,7 @@ async function load() {
   const s = await get(db.from('settings').select('*').single()), c = s.cohort;
   const [apps, teams, ws, board] = await Promise.all([
     get(db.from('applications').select('*, scores(*)').eq('cohort', c).order('created_at', { ascending: false })),
-    get(db.from('teams').select('*, members(*, attendance(workshop_id)), deliverables(*)').eq('cohort', c).order('name')),
+    get(db.from('teams').select('*, members(*, attendance(workshop_id)), deliverables(*), checkins(*)').eq('cohort', c).order('name')),
     get(db.from('workshops').select('*').eq('cohort', c).order('n')), get(db.from('board').select('*').order('created_at'))]);
   teams.forEach(t => t.members.sort((a, b) => a.full_name.localeCompare(b.full_name)));
   D = { s, apps, teams, ws, board }; render();
@@ -29,10 +29,10 @@ function apps() {
   return h('div', { className: 'box' }, D.apps.map(a => {
     const m = a.scores.find(x => x.scorer === me.id) || {}, pick = (k, l) => box(l, { tag: 'select', id: `${k}-${a.id}` });
     const sel = [['problem', 'Real problem'], ['insight', 'Early insight'], ['commitment', 'Commitment'], ['coachability', 'Coachability']].map(([k, l]) => { const b = pick(k, l), q = b.lastChild; q.append(h('option', { value: '' }, '–'), ...[1, 2, 3, 4, 5].map(n => h('option', { value: n }, n))); q.value = m[k] || ''; return b; });
-    const v = avg(a), link = web(a.link), wa = phone(a.contact_phone);
+    const v = avg(a), wa = phone(a.contact_phone);
     const set = st => act(() => get(db.from('applications').update({ status: st }).eq('id', a.id)), `${a.team_name}: ${LABEL[st].toLowerCase()}.`);
     return fold(a.id, [a.team_name, h('span', { className: 'sm' }, [LABEL[a.status], v != null && `${v.toFixed(1)} of 20 from ${a.scores.length}`, a.one_line].filter(Boolean).join('. '))],
-      h('dl', {}, [['Team', a.members.map(p => `${p.name}, ${p.university}, ${p.major}, ${p.year}, ${p.email}`).join('\n')], ['WhatsApp', a.contact_phone], ['Problem', a.problem], ['How they know it’s real', a.evidence], ['Solution', a.solution], ['How far', a.stage], ['Why this team', a.why_team], ['When feedback changed their mind', a.feedback_story], ['Workshops they can attend', a.availability], ['Other accelerator or investment', a.other_program], ['Heard about us', a.heard || 'Not answered']].map(([t, x]) => [h('dt', {}, t), h('dd', {}, x)]), a.link && [h('dt', {}, 'Link'), h('dd', {}, link ? h('a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, link) : a.link)]),
+      h('dl', {}, [['Team', a.members.map(p => `${p.name}, ${p.university}, ${p.major}, ${p.year}, ${p.email}`).join('\n')], ['WhatsApp', a.contact_phone], ['Problem', a.problem], ['What three people told them', a.evidence], ['Solution', a.solution], ['Why this team', a.why_team], ['Workshops they can attend', a.availability], ['Other accelerator or investment', a.other_program], ['Heard about us', a.heard || 'Not answered']].map(([t, x]) => [h('dt', {}, t), h('dd', {}, x)])),
       h('h3', { style: 'margin-top:28px' }, 'Your score, 1 to 5'), h('div', { className: 'four' }, sel), box('Note', { id: 'n-' + a.id, value: m.note || '', maxLength: 1000 }),
       h('div', { className: 'acts' }, h('button', { type: 'button', className: 'btn', onclick: act(async () => {
         const r = { application_id: a.id, scorer: me.id, scorer_name: me.name, note: $('n-' + a.id).value }; for (const k of ['problem', 'insight', 'commitment', 'coachability']) { r[k] = +$(`${k}-${a.id}`).value; if (!r[k]) throw new Error('pick a number for all four.'); } await get(db.from('scores').upsert(r));
@@ -54,10 +54,11 @@ function memberForm(t, m) {
 }
 function teams() {
   const site = location.origin + location.pathname.replace(/[^/]*$/, 'team');
-  return h('div', { className: 'box' }, D.teams.length ? D.teams.map(t => fold(t.id, [t.name, h('span', { className: 'sm' }, `${t.members.length} ${t.members.length === 1 ? 'person' : 'people'}, ${t.deliverables.length} of 8 deliverables`)],
+  return h('div', { className: 'box' }, D.teams.length ? D.teams.map(t => fold(t.id, [t.name, h('span', { className: 'sm' }, `${t.members.length} ${t.members.length === 1 ? 'person' : 'people'}, ${t.checkins.reduce((n, c) => n + c.talked, 0)} customers talked to, ${t.deliverables.length} of 8 handed in`)],
     h('p', {}, 'Team code'), h('p', { className: 'code' }, t.code),
     h('div', { className: 'acts' }, h('button', { type: 'button', className: 'btn', onclick: async () => { const x = `Hi! Your team ${t.name} is in The Forge.\n\nYour team space: ${site}\nTeam code: ${t.code}\nSign in with the email from your application.`; try { await navigator.clipboard.writeText(x); note('Message copied. Paste it on WhatsApp.'); } catch { note(x); } } }, 'Copy the message for the team'),
       sure('New code', 'Tap again, the old one stops working', () => get(db.from('teams').update({ code: null }).eq('id', t.id)), 'New code ready. Send it to the team.')),
+    h('h3', { style: 'margin:32px 0 4px' }, 'Weekly check-ins'), t.checkins.length ? h('ul', { className: 'rows' }, t.checkins.sort((a, b) => b.week.localeCompare(a.week)).map(c => h('li', {}, h('b', {}, `Week of ${day(c.week, { day: 'numeric', month: 'long' })}`), h('p', { className: 'soft' }, `${c.talked} talked to. ${c.decision}. Sent by ${c.sent_by}.`), h('p', {}, c.learned), c.stuck && h('p', { className: 'say' }, 'Stuck on: ' + c.stuck)))) : h('p', { className: 'soft' }, 'Nothing yet.'),
     h('h3', { style: 'margin:32px 0 4px' }, 'Attendance'), h('div', { className: 'scroll' }, h('table', { className: 'att' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Workshop'), D.ws.map(w => h('th', { scope: 'col', title: w.title }, w.n)))),
       h('tbody', {}, t.members.map(m => h('tr', {}, h('th', { scope: 'row' }, m.full_name, h('span', { className: 'sm' }, `${m.attendance.length} of ${D.s.sessions_needed}`)), D.ws.map(w => { const on = m.attendance.some(a => a.workshop_id === w.id); return h('td', {}, h('input', { type: 'checkbox', checked: on, ariaLabel: `${m.full_name}, ${w.title}`, onchange: act(() => get(on ? db.from('attendance').delete().eq('member_id', m.id).eq('workshop_id', w.id) : db.from('attendance').insert({ member_id: m.id, workshop_id: w.id })), 'Attendance saved.') })); })))))),
     h('h3', { style: 'margin:32px 0 4px' }, 'Members'), t.members.map(m => memberForm(t, m)), t.members.length < 4 && memberForm(t),

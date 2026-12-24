@@ -11,6 +11,19 @@ $('form').addEventListener('submit', e => {
 $('out').onclick = async () => { const s = session; session = null; store.set(SKEY, null); show('gate'); $('form').reset(); scrollTo(0, 0); call({ do: 'logout' }, s).catch(() => { }); };
 function gone(x) { if (x.status === 401) { session = null; store.set(SKEY, null); show('gate'); tell($('msg'), 'Your session ended. Please sign in again.', true); return true; } }
 
+function week(d) {
+  const mine = d.checkins.find(c => c.week === d.week), total = d.checkins.reduce((n, c) => n + c.talked, 0);
+  $('wsub').textContent = mine ? `Sent by ${mine.sent_by}. You can still change it until Sunday.` : 'One of you fills this in before Sunday. It takes two minutes.';
+  $('ctalk').value = mine ? mine.talked : ''; $('clearn').value = mine ? mine.learned : ''; $('cdec').value = mine ? mine.decision : ''; $('cstuck').value = mine ? mine.stuck : '';
+  $('csend').textContent = mine ? 'Update' : 'Send';
+  $('past').replaceChildren(...(d.checkins.length ? [h('li', {}, h('b', {}, `${total} ${total === 1 ? 'person' : 'people'} so far`))] : []), ...d.checkins.filter(c => c !== mine).map(c => h('li', {}, h('h3', {}, `Week of ${day(c.week, { day: 'numeric', month: 'long' })}`), h('p', { className: 'soft' }, `${c.talked} talked to. ${c.decision}.`), h('p', {}, c.learned))));
+}
+$('cform').addEventListener('submit', e => { e.preventDefault(); busy($('csend'), async () => {
+  const m = $('cmsg'); if ($('ctalk').value === '' || !$('clearn').value.trim() || !$('cdec').value) return tell(m, 'Fill in the first three.', true);
+  tell(m, 'Sending…');
+  try { draw(await call({ do: 'checkin', talked: +$('ctalk').value, learned: $('clearn').value, decision: $('cdec').value, stuck: $('cstuck').value }, session)); tell(m, 'Got it. See you next week.'); } catch (x) { if (!gone(x)) tell(m, x.message, true); }
+}); });
+
 function draw(d) {
   const W = d.workshops, now = today(), me = d.members.find(m => m.id === d.me), next = W.find(w => w.held_on && w.held_on >= now);
   $('name').textContent = d.team.name; $('hi').textContent = `Hi ${me.full_name.split(' ')[0]}. The Forge ${d.team.cohort}`;
@@ -18,6 +31,7 @@ function draw(d) {
   $('nextd').textContent = next ? day(next.held_on) : 'You’ll see the next one here as soon as it’s set.';
   $('join').hidden = !(next && web(next.join_url)); if (next && web(next.join_url)) $('join').href = next.join_url;
   $('rule').textContent = `Everyone earns their own certificate. You need ${d.need} of the 8 workshops, and your team pitches on Demo Day.`;
+  week(d);
   $('mates').replaceChildren(...d.members.map(m => {
     const n = m.here.length;
     return h('li', { className: 'mate' }, h('div', {}, h('h3', {}, m.full_name, m.id === d.me && h('span', { className: 'soft' }, ' (you)')), h('p', {}, m.university, h('br'), [m.major, years(m.year)].filter(Boolean).join(', '))),

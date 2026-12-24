@@ -62,3 +62,4 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;margi
 #note{position:sticky;top:0;z-index:5;background:var(--paper);padding:6px 0}
 .top{min-height:72px}#body>.box{margin-top:20px}.gate h1+p{font-size:18px}
 .slog{font:600 26px/1.3 Bodoni,Georgia,serif;color:var(--e)}
+.few{max-width:140px}#past{margin-top:34px}#past:empty{display:none}#past p{line-height:1.5}

@@ -22,7 +22,7 @@ function draw(d) {
     const n = m.here.length;
     return h('li', { className: 'mate' }, h('div', {}, h('h3', {}, m.full_name, m.id === d.me && h('span', { className: 'soft' }, ' (you)')), h('p', {}, m.university, h('br'), [m.major, years(m.year)].filter(Boolean).join(', '))),
       h('div', {}, h('div', { className: 'marks', role: 'img', ariaLabel: `${m.full_name} attended ${n} of 8 workshops` }, W.map(w => mark(w.n, m.here.includes(w.id)))),
-        h('p', {}, n >= d.need ? 'Attendance complete' : `${n} of ${d.need} workshops`, d.fee && h('span', { className: 'tag ' + (m.paid ? 'ok' : 'wait'), style: 'margin-left:12px' }, m.paid ? '$10 paid' : '$10 due'))));
+        h('p', {}, n >= d.need ? 'Attendance complete' : `${n} of ${d.need} workshops`)));
   }));
   $('files').replaceChildren(...W.map(w => {
     const f = d.files.find(x => x.workshop_id === w.id), note = h('p', { className: 'msg', role: 'status', style: 'margin:0;min-height:0;font-size:16px' });
